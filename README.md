@@ -9,17 +9,13 @@ Aplikasi ini menggunakan kamus internal berbasis `HashMap` yang ditanamkan langs
 
 ---
 
-## 👥 Identitas Kelompok
+👥 Identitas Kelompok
 
-| Keterangan      | Identitas |
-|-----------------|---|
- |
-| Nama Anggota    | Nur Hatifah Hasanah |
-| NIM             | 202510370110189 |
-| Nama Anggota    | Intan Retno Anjani |
-| NIM             | 202510370110176 |
-| Program Studi   | Teknik Informatika |
-| Universitas     | Universitas Muhammadiyah Malang |
+Anggota Kelompok:
+
+Nur Hatifah Hasanah — 202510370110189
+
+Intan Retno Anjani — 202510370110176
 
 ## 📖 1. Deskripsi Aplikasi
 
@@ -225,41 +221,43 @@ git clone https://github.com/USERNAME/NAMA-REPOSITORY.git
 
 ## 🖼️ 9. Dokumentasi Screenshot
 
+## 🖼️ 9. Dokumentasi Screenshot
+
 ### Beranda
 
-![Beranda](Beranda.png)
+![Beranda](Tangkapan%20Layar/Beranda.png)
 
-*Halaman utama aplikasi LingoSpace.*
+Halaman utama aplikasi LingoSpace.
 
 ### Terjemahkan
 
-![Terjemahkan](Terjemahan.png)
+![Terjemahkan](Tangkapan%20Layar/Terjemahan.png)
 
-*Halaman pencarian arti kosakata.*
+Halaman pencarian arti kosakata.
 
 ### Daftar Kosakata
 
-![Daftar Kosakata](Daftar_Kosakata.png)
+![Daftar Kosakata](Tangkapan%20Layar/Daftar_Kosakata.png)
 
-*Menampilkan kumpulan kosakata yang tersedia.*
+Menampilkan kumpulan kosakata yang tersedia.
 
 ### Riwayat
 
-![Riwayat](Riwayat_Terjemahan.png)
+![Riwayat](Tangkapan%20Layar/Riwayat_Terjemahan.png)
 
-*Menampilkan catatan pencarian sebelumnya.*
+Menampilkan catatan pencarian sebelumnya.
 
 ### Favorit
 
-![Favorit](Favorit.png)
+![Favorit](Tangkapan%20Layar/Favorit.png)
 
-*Menampilkan kosakata yang disimpan pengguna.*
+Menampilkan kosakata yang disimpan pengguna.
 
 ### Panduan
 
-![Panduan](Panduan_Pengguna.png)
+![Panduan](Tangkapan%20Layar/Panduan_Pengguna.png)
 
-*Menampilkan petunjuk penggunaan aplikasi.*
+Menampilkan petunjuk penggunaan aplikasi.
 
 ## 🌟 10. Kelebihan dan Keterbatasan
 
