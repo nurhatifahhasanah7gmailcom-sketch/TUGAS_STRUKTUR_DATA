@@ -11,15 +11,15 @@ Aplikasi ini menggunakan kamus internal berbasis `HashMap` yang ditanamkan langs
 
 ## 👥 Identitas Kelompok
 
-| Keterangan | Identitas |
-|---|---|
-| Nama Kelompok | LingoSpace |
-| Anggota 1 | Nur Hatifah Hasanah |
-| NIM | 202510370110189 |
-| Anggota 2 | Intan Retno Anjani |
-| NIM | 202510370110176 |
-| Program Studi | Teknik Informatika |
-| Universitas | Universitas Muhammadiyah Malang |
+| Keterangan      | Identitas |
+|-----------------|---|
+ |
+| Nama Anggota    | Nur Hatifah Hasanah |
+| NIM             | 202510370110189 |
+| Nama Anggota    | Intan Retno Anjani |
+| NIM             | 202510370110176 |
+| Program Studi   | Teknik Informatika |
+| Universitas     | Universitas Muhammadiyah Malang |
 
 ## 📖 1. Deskripsi Aplikasi
 
