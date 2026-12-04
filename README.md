@@ -1,155 +1,182 @@
-## LingoSpace – Aplikasi Penerjemah Multibahasa
+# 🌐 LingoSpace
+### *Explore Words, Connect Worlds.*
 
-Anggota Kelompok:
+**LingoSpace – Kamus Mini Inggris–Indonesia** merupakan aplikasi desktop berbasis Java Swing yang dikembangkan untuk membantu pengguna mencari arti kosakata bahasa Inggris dan bahasa Indonesia secara praktis.
 
-1. Nur Hatifah Hasanah (202510370110189)
-2. Intan Retno Anjani (202510370110176)
+Aplikasi ini menggunakan kamus internal berbasis `HashMap` yang ditanamkan langsung ke dalam program. Dengan demikian, pengguna dapat mencari arti kata tanpa membutuhkan koneksi internet maupun layanan API eksternal.
 
-## 1. Deskripsi Aplikasi
+> 💜 Satu kata membuka pemahaman, satu bahasa menghubungkan dunia.
 
-LingoSpace merupakan aplikasi desktop penerjemah multibahasa yang dikembangkan menggunakan bahasa pemrograman Java dengan library Java Swing.
+---
 
-Aplikasi ini dirancang untuk membantu pengguna menerjemahkan teks dari satu bahasa ke bahasa lainnya dengan mudah. Pengguna dapat memilih bahasa asal, bahasa tujuan, memasukkan teks, dan melihat hasil terjemahan melalui antarmuka aplikasi.
+## 👥 Identitas Kelompok
 
-LingoSpace menggunakan MyMemory Translation API sebagai layanan penerjemah online sehingga membutuhkan koneksi internet untuk menjalankan proses penerjemahan.
+| Keterangan | Identitas |
+|---|---|
+| Nama Kelompok | LingoSpace |
+| Anggota 1 | Nur Hatifah Hasanah |
+| NIM | 202510370110189 |
+| Anggota 2 | Intan Retno Anjani |
+| NIM | 202510370110176 |
+| Program Studi | Teknik Informatika |
+| Universitas | Universitas Muhammadiyah Malang |
 
-## 2. Tujuan Pembuatan
+## 📖 1. Deskripsi Aplikasi
 
-Tujuan pembuatan aplikasi LingoSpace adalah:
+LingoSpace merupakan aplikasi kamus mini digital yang menyediakan penerjemahan kosakata dari bahasa Inggris ke bahasa Indonesia maupun sebaliknya.
 
-- Mempermudah pengguna dalam menerjemahkan teks ke berbagai bahasa.
-- Menyediakan pilihan bahasa asal dan bahasa tujuan.
-- Menyediakan fitur penyimpanan riwayat penerjemahan.
-- Memungkinkan pengguna menyimpan hasil terjemahan sebagai favorit.
-- Menerapkan konsep pemrograman Java dan pembuatan antarmuka menggunakan Java Swing.
-- Menerapkan penggunaan API, pengolahan data JSON, serta penyimpanan data menggunakan file.
+Aplikasi ini dirancang sebagai media pencarian kosakata yang sederhana dan mudah digunakan. Pengguna dapat memasukkan kata, memilih bahasa asal dan bahasa tujuan, kemudian memperoleh arti dari kata tersebut berdasarkan data kamus yang tersedia.
 
-## 3. Teknologi yang Digunakan
+LingoSpace memiliki kamus internal yang disimpan menggunakan struktur data `HashMap`. Seluruh data kosakata dimasukkan langsung ke dalam kode program sehingga aplikasi dapat digunakan secara offline tanpa bergantung pada koneksi internet.
+
+Selain pencarian kosakata, LingoSpace juga menyediakan fitur daftar kosakata, riwayat pencarian, favorit, dan panduan penggunaan.
+
+## 🎯 2. Tujuan Pembuatan
+
+Pembuatan aplikasi LingoSpace memiliki beberapa tujuan:
+
+1. Mempermudah pengguna dalam mencari arti kosakata bahasa Inggris dan Indonesia.
+2. Menyediakan kamus digital yang dapat digunakan tanpa koneksi internet.
+3. Membantu pengguna mempelajari dan mengenali kosakata dari dua bahasa.
+4. Menerapkan struktur data `HashMap` untuk menyimpan dan mencari pasangan kata.
+5. Menerapkan konsep pemrograman berorientasi objek menggunakan Java.
+6. Mengembangkan aplikasi desktop dengan antarmuka grafis menggunakan Java Swing.
+7. Menerapkan penyimpanan data menggunakan File I/O untuk fitur riwayat dan favorit.
+
+## 📚 3. Kamus Internal LingoSpace
+
+Kamus merupakan komponen utama dalam aplikasi LingoSpace. Kamus berfungsi sebagai tempat penyimpanan pasangan kosakata bahasa Inggris dan bahasa Indonesia yang digunakan sebagai sumber pencarian arti kata.
+
+Pada versi ini, LingoSpace memiliki **100 pasangan kosakata** yang ditanamkan langsung ke dalam program.
+
+### Tujuan penggunaan kamus
+
+- Menyediakan kumpulan kosakata yang dapat dicari secara offline.
+- Menjadi sumber data utama dalam proses penerjemahan.
+- Mempermudah pencarian arti kata dalam dua arah bahasa.
+- Menjadi dasar pengembangan kosakata pada versi berikutnya.
+
+### Cara kerja kamus
+
+1. Program memuat seluruh pasangan kosakata ketika aplikasi dijalankan.
+2. Data bahasa Inggris dan Indonesia disimpan menggunakan dua `HashMap`.
+3. Pengguna memilih bahasa asal dan bahasa tujuan.
+4. Pengguna memasukkan kata atau frasa yang ingin dicari.
+5. Program menggunakan method `get()` untuk mencari pasangan arti.
+6. Jika kata ditemukan, hasilnya ditampilkan.
+7. Jika kata tidak ditemukan, program menampilkan pesan bahwa kata belum tersedia di kamus.
+
+### Contoh kosakata
+
+| Bahasa Inggris | Bahasa Indonesia |
+|---|---|
+| Hello | Halo |
+| Good morning | Selamat pagi |
+| Thank you | Terima kasih |
+| Beautiful | Cantik |
+| Knowledge | Pengetahuan |
+| Student | Mahasiswa |
+| University | Universitas |
+| Computer | Tidak tersedia pada kamus versi ini |
+
+*Contoh di atas mengikuti data yang benar-benar dimasukkan ke dalam program.*
+
+## ⚙️ 4. Teknologi yang Digunakan
 
 | Teknologi | Kegunaan |
 |---|---|
-| Java | Bahasa pemrograman utama untuk mengembangkan aplikasi. |
-| Java Swing | Membuat tampilan antarmuka aplikasi desktop. |
-| Java AWT | Mendukung komponen dan pengaturan tampilan aplikasi. |
-| IntelliJ IDEA | IDE untuk menulis, mengelola, dan menjalankan program. |
-| MyMemory Translation API | Layanan online untuk menerjemahkan teks. |
-| Java HttpClient | Mengirim permintaan HTTP ke layanan penerjemah. |
-| JSON | Format data respons dari layanan API. |
-| Java NIO File I/O | Membaca dan menyimpan data riwayat serta favorit. |
+| Java | Bahasa pemrograman utama |
+| Java Swing | Membuat antarmuka grafis aplikasi |
+| IntelliJ IDEA | Menulis, mengembangkan, dan menjalankan program |
+| HashMap | Menyimpan serta mencari pasangan kosakata |
+| Map | Mengakses pasangan data kamus |
+| File I/O | Menyimpan dan membaca riwayat serta favorit |
+| Exception Handling | Menangani kondisi kata yang tidak ditemukan dan kesalahan penyimpanan |
 
-## 4. Penjelasan Fitur Aplikasi
+## ✨ 5. Fitur Aplikasi
 
-### A. Beranda
+### 🏠 A. Beranda
 
-Beranda merupakan halaman utama yang ditampilkan ketika aplikasi pertama kali dibuka.
+Halaman utama yang menampilkan pengenalan aplikasi, jumlah kosakata yang tersedia, dan tombol untuk mulai mencari kata.
 
-**Fungsi:**
-- Menampilkan nama dan informasi singkat aplikasi.
-- Memberikan akses menuju fitur penerjemahan.
-- Menjadi halaman awal navigasi aplikasi.
+**Fungsi:** Memberikan informasi awal serta akses menuju halaman penerjemahan.
 
-**Cara kerja:**
-1. Pengguna membuka aplikasi LingoSpace.
-2. Sistem menampilkan halaman Beranda.
-3. Pengguna menekan tombol Mulai Terjemahkan.
-4. Sistem berpindah ke halaman Terjemahkan.
+### 🔄 B. Terjemahkan
 
-### B. Terjemahkan
+Fitur utama untuk mencari arti kata bahasa Inggris ke bahasa Indonesia maupun sebaliknya.
 
-Terjemahkan merupakan fitur utama yang digunakan untuk mengubah teks dari satu bahasa ke bahasa lainnya.
+**Cara penggunaan:**
+1. Buka menu Terjemahkan.
+2. Pilih bahasa asal.
+3. Pilih bahasa tujuan.
+4. Masukkan kata atau frasa yang ingin dicari.
+5. Tekan tombol Terjemahkan.
+6. Hasil pencarian akan ditampilkan.
 
-**Fungsi:**
-- Menerjemahkan teks berdasarkan bahasa yang dipilih.
-- Menampilkan hasil terjemahan secara langsung melalui aplikasi.
+### 🔃 C. Tukar Bahasa
 
-**Cara kerja:**
-1. Pengguna memilih bahasa asal.
-2. Pengguna memilih bahasa tujuan.
-3. Pengguna memasukkan teks pada kolom input.
-4. Pengguna menekan tombol Terjemahkan.
-5. Program mengirimkan teks dan kode bahasa ke MyMemory Translation API.
-6. Server memproses permintaan dan mengirimkan respons dalam format JSON.
-7. Program membaca hasil terjemahan dan menampilkannya pada kolom hasil.
+Digunakan untuk menukar posisi bahasa asal dan bahasa tujuan.
 
-### C. Tukar Bahasa
+**Cara penggunaan:**
+1. Tentukan bahasa asal dan tujuan.
+2. Tekan tombol Tukar.
+3. Kedua pilihan bahasa akan bertukar secara otomatis.
 
-Fitur ini digunakan untuk menukar posisi bahasa asal dan bahasa tujuan.
+### 🧹 D. Hapus
 
-**Cara kerja:**
-1. Pengguna memilih bahasa asal dan bahasa tujuan.
-2. Pengguna menekan tombol Tukar Bahasa.
-3. Program mengambil pilihan bahasa yang sedang digunakan.
-4. Program menukar posisi kedua bahasa tersebut.
+Digunakan untuk mengosongkan teks masukan dan hasil pencarian sehingga pengguna dapat melakukan pencarian baru.
 
-**Fungsi:** Mempermudah pengguna ketika ingin menerjemahkan teks ke arah sebaliknya.
+### ⭐ E. Simpan Favorit
 
-### D. Hapus
+Digunakan untuk menyimpan kata atau hasil pencarian yang dianggap penting.
 
-Fitur ini digunakan untuk mengosongkan teks masukan dan hasil terjemahan.
+**Cara penggunaan:**
+1. Cari kata terlebih dahulu.
+2. Tekan tombol Simpan Favorit.
+3. Data akan disimpan ke file `favorit.txt`.
+4. Hasil yang disimpan dapat dilihat melalui menu Favorit.
 
-**Cara kerja:**
-1. Pengguna menekan tombol Hapus.
-2. Program menghapus isi kolom teks masukan.
-3. Program menghapus hasil terjemahan.
-4. Pengguna dapat memasukkan teks baru.
+### 📋 F. Salin Hasil
 
-### E. Salin Hasil
+Digunakan untuk menyalin hasil pencarian ke clipboard komputer agar dapat ditempelkan ke aplikasi lain.
 
-Fitur ini digunakan untuk menyalin hasil terjemahan ke clipboard komputer.
+### 🕘 G. Riwayat
 
-**Cara kerja:**
-1. Pengguna melakukan penerjemahan.
-2. Pengguna menekan tombol Salin Hasil.
-3. Program mengambil teks dari kolom hasil terjemahan.
-4. Teks disalin ke clipboard.
-5. Pengguna dapat menempelkan teks ke aplikasi lain menggunakan perintah Paste atau Ctrl + V.
+Menampilkan catatan pencarian yang berhasil dilakukan oleh pengguna.
 
-### F. Simpan Favorit
+Setiap pencarian yang berhasil akan disimpan secara otomatis ke file `riwayat.txt`.
 
-Fitur ini digunakan untuk menyimpan hasil terjemahan yang dianggap penting oleh pengguna.
+### 📖 H. Daftar Kosakata
 
-**Cara kerja:**
-1. Pengguna memasukkan teks yang ingin diterjemahkan.
-2. Pengguna melakukan penerjemahan.
-3. Pengguna menekan tombol Simpan Favorit.
-4. Program menyimpan informasi bahasa, teks asli, dan hasil terjemahan ke file favorit.txt.
-5. Data dapat dilihat kembali melalui menu Favorit.
+Menampilkan seluruh pasangan kosakata yang tersedia dalam kamus internal LingoSpace.
 
-### G. Riwayat
+### ❔ I. Panduan
 
-Fitur Riwayat digunakan untuk menyimpan dan menampilkan daftar teks yang pernah berhasil diterjemahkan.
+Menyediakan petunjuk penggunaan aplikasi, penjelasan fitur, teknologi yang digunakan, dan cara kerja HashMap.
 
-**Cara kerja:**
-1. Pengguna melakukan penerjemahan hingga berhasil.
-2. Program secara otomatis menyimpan data penerjemahan.
-3. Data mencakup bahasa asal, bahasa tujuan, teks asli, dan hasil terjemahan.
-4. Data disimpan dalam file riwayat.txt.
-5. Pengguna membuka menu Riwayat untuk melihat data yang tersimpan.
+## 🔍 6. Cara Kerja Sistem
 
-### H. Panduan
+Secara umum, sistem LingoSpace bekerja melalui tahapan berikut:
 
-Fitur Panduan menyediakan informasi mengenai cara menggunakan aplikasi dan fungsi setiap fitur.
+1. **Inisialisasi:** Program memuat pasangan kosakata ke dalam dua HashMap.
+2. **Pemilihan bahasa:** Pengguna menentukan bahasa asal dan tujuan.
+3. **Input:** Pengguna memasukkan kata atau frasa.
+4. **Pencarian:** Program mencari kata menggunakan method `get()`.
+5. **Pemeriksaan hasil:** Program memeriksa apakah kata tersedia dalam kamus.
+6. **Penampilan hasil:** Jika ditemukan, arti kata ditampilkan pada halaman penerjemahan.
+7. **Penyimpanan:** Pencarian berhasil dicatat dalam riwayat, sedangkan favorit disimpan berdasarkan pilihan pengguna.
 
-**Cara kerja:**
-1. Pengguna membuka menu Panduan.
-2. Sistem menampilkan informasi penggunaan aplikasi.
-3. Pengguna dapat membaca petunjuk untuk menggunakan fitur-fitur LingoSpace.
+### Contoh penerapan HashMap
 
-## 5. Penjelasan Cara Kerja Sistem
+java
+englishToIndonesian.put( hello, halo);
 
-Secara umum, proses kerja LingoSpace dimulai ketika pengguna membuka aplikasi dan memilih bahasa asal serta bahasa tujuan.
+String result = englishToIndonesian.get(hello);
 
-Setelah pengguna memasukkan teks dan menekan tombol Terjemahkan, program menggunakan Java HttpClient untuk mengirimkan permintaan ke MyMemory Translation API. Permintaan tersebut berisi teks yang akan diterjemahkan beserta pasangan kode bahasa.
 
-MyMemory Translation API kemudian memproses permintaan dan mengirimkan respons dalam format JSON. Program membaca bagian hasil terjemahan (`translatedText`), memproses karakter khusus agar dapat ditampilkan dengan benar, kemudian menampilkan hasilnya pada antarmuka aplikasi.
+Pada contoh tersebut, method `put()` digunakan untuk menyimpan pasangan kata, sedangkan method `get()` digunakan untuk mencari arti berdasarkan kata yang dimasukkan.
 
-Proses komunikasi dengan API dijalankan menggunakan SwingWorker agar proses penerjemahan tidak menghambat respons antarmuka pengguna.
-
-Setelah penerjemahan berhasil, program menyimpan data secara otomatis ke file riwayat. Pengguna juga dapat menyimpan hasil terjemahan tertentu secara manual ke daftar favorit.
-
-## 6. Struktur Program
-
-Struktur utama project LingoSpace adalah sebagai berikut:
+## 🗂️ 7. Struktur Project
 
 ```text
 LingoSpace/
@@ -160,6 +187,7 @@ LingoSpace/
 ├── screenshots/
 │   ├── beranda.png
 │   ├── terjemahkan.png
+│   ├── daftar-kosakata.png
 │   ├── riwayat.png
 │   ├── favorit.png
 │   └── panduan.png
@@ -167,7 +195,7 @@ LingoSpace/
 └── README.md
 ```
 
-File penyimpanan data dibuat secara otomatis pada direktori pengguna komputer:
+Data riwayat dan favorit disimpan secara otomatis pada folder `.lingospace` di direktori pengguna komputer.
 
 ```text
 .lingospace/
@@ -175,123 +203,92 @@ File penyimpanan data dibuat secara otomatis pada direktori pengguna komputer:
 └── favorit.txt
 ```
 
-Keterangan:
-- `LingoSpace.java` merupakan file utama yang berisi kode program aplikasi.
-- `screenshots/` merupakan folder untuk menyimpan dokumentasi tampilan aplikasi.
-- `README.md` merupakan file dokumentasi project.
-- `riwayat.txt` digunakan untuk menyimpan data penerjemahan secara otomatis.
-- `favorit.txt` digunakan untuk menyimpan hasil terjemahan yang dipilih pengguna.
+## 🚀 8. Cara Menjalankan Aplikasi
 
-## 7. Cara Menjalankan Aplikasi
+1. Pastikan Java Development Kit (JDK) sudah terpasang.
+2. Clone repository LingoSpace:
 
-Berikut langkah-langkah untuk menjalankan LingoSpace:
+```bash
+git clone https://github.com/USERNAME/NAMA-REPOSITORY.git
+```
 
-1. Pastikan Java Development Kit (JDK) sudah terpasang pada komputer.
-2. Buka IntelliJ IDEA.
-3. Buka project LingoSpace.
-4. Pastikan konfigurasi JDK sudah dipilih dengan benar.
-5. Buka file `LingoSpace.java`.
-6. Klik tombol Run.
-7. Tunggu hingga jendela aplikasi LingoSpace muncul.
-8. Pastikan komputer terhubung ke internet agar fitur penerjemahan dapat digunakan.
+3. Buka project menggunakan IntelliJ IDEA.
+4. Buka file `LingoSpace.java`.
+5. Jalankan program menggunakan tombol Run.
+6. Tunggu sampai halaman Beranda ditampilkan.
+7. Pilih menu Terjemahkan untuk mulai mencari kosakata.
 
-## 8. Cara Menggunakan Aplikasi
+**Kebutuhan sistem:**
+- Java Development Kit (JDK).
+- IntelliJ IDEA atau IDE Java lainnya.
+- Sistem operasi yang mendukung Java Swing.
 
-Berikut langkah-langkah penggunaan aplikasi LingoSpace:
+## 🖼️ 9. Dokumentasi Screenshot
 
-### 1. Membuka Aplikasi
-Jalankan aplikasi melalui IntelliJ IDEA. Setelah berhasil dibuka, pengguna akan diarahkan ke halaman Beranda.
+### Beranda
 
-### 2. Memulai Penerjemahan
-Pada halaman Beranda, tekan tombol Mulai Terjemahkan untuk membuka halaman penerjemah.
+![Beranda](Beranda.png)
 
-### 3. Memilih Bahasa
-Pilih bahasa asal dan bahasa tujuan sesuai kebutuhan melalui pilihan bahasa yang tersedia.
+*Halaman utama aplikasi LingoSpace.*
 
-### 4. Memasukkan Teks
-Masukkan teks yang ingin diterjemahkan pada kolom input.
+### Terjemahkan
 
-### 5. Melakukan Penerjemahan
-Tekan tombol Terjemahkan dan tunggu hingga hasil penerjemahan muncul pada kolom hasil.
+![Terjemahkan](Terjemahan.png)
 
-### 6. Menggunakan Fitur Tambahan
-Setelah hasil terjemahan muncul, pengguna dapat menggunakan beberapa fitur tambahan:
-- Tukar Bahasa untuk menukar posisi bahasa asal dan tujuan.
-- Hapus untuk mengosongkan teks masukan dan hasil terjemahan.
-- Salin Hasil untuk menyalin teks hasil terjemahan ke clipboard.
-- Simpan Favorit untuk menyimpan hasil terjemahan yang ingin digunakan kembali.
+*Halaman pencarian arti kosakata.*
 
-### 7. Melihat Riwayat dan Favorit
-Pengguna dapat membuka menu Riwayat untuk melihat hasil penerjemahan sebelumnya dan menu Favorit untuk melihat hasil terjemahan yang telah disimpan secara manual.
+### Daftar Kosakata
 
-### 8. Membuka Panduan
-Pengguna dapat membuka menu Panduan untuk mengetahui petunjuk penggunaan dan fungsi fitur yang tersedia pada aplikasi.
+![Daftar Kosakata](Daftar_Kosakata.png)
 
-**Catatan:** LingoSpace membutuhkan koneksi internet untuk melakukan penerjemahan melalui MyMemory Translation API. Panjang teks masukan dibatasi hingga 450 byte UTF-8.
+*Menampilkan kumpulan kosakata yang tersedia.*
 
-## 9. Dokumentasi Screenshot
+### Riwayat
 
-Berikut merupakan dokumentasi tampilan aplikasi LingoSpace pada setiap halaman.
+![Riwayat](Riwayat_Terjemahan.png)
 
-### A. Halaman Beranda
+*Menampilkan catatan pencarian sebelumnya.*
 
-Halaman utama yang menampilkan informasi singkat mengenai aplikasi dan akses menuju fitur penerjemahan.
+### Favorit
 
-![Halaman Beranda](Beranda.png)
+![Favorit](Favorit.png)
 
-### B. Halaman Terjemahkan
+*Menampilkan kosakata yang disimpan pengguna.*
 
-Halaman utama penerjemahan yang menampilkan pilihan bahasa asal, bahasa tujuan, kolom teks masukan, dan hasil terjemahan.
+### Panduan
 
-![Halaman Terjemahkan](Terjemahkan.png)
+![Panduan](Panduan_Pengguna.png)
 
-### C. Halaman Riwayat
+*Menampilkan petunjuk penggunaan aplikasi.*
 
-Halaman yang menampilkan daftar penerjemahan yang telah berhasil dilakukan dan tersimpan secara otomatis.
+## 🌟 10. Kelebihan dan Keterbatasan
 
-![Halaman Riwayat](screenshots/riwayat.png)
+### Kelebihan
+- Dapat digunakan secara offline.
+- Tidak membutuhkan API Key atau layanan eksternal.
+- Memiliki kamus internal dua arah.
+- Menyediakan daftar kosakata.
+- Memiliki fitur riwayat dan favorit.
+- Memiliki fitur tukar bahasa dan salin hasil.
+- Antarmuka sederhana dan mudah digunakan.
 
-### D. Halaman Favorit
+### Keterbatasan
+- Jumlah kosakata masih terbatas pada data yang dimasukkan.
+- Pencarian menggunakan kecocokan kata atau frasa secara utuh.
+- Belum mendukung penerjemahan kalimat panjang secara menyeluruh.
+- Kata yang tidak tersedia di kamus tidak dapat diterjemahkan.
 
-Halaman yang menampilkan hasil terjemahan yang telah disimpan oleh pengguna sebagai favorit.
+## 📝 11. Kesimpulan
 
-![Halaman Favorit](screenshots/favorit.png)
+LingoSpace merupakan aplikasi kamus mini berbasis Java Swing yang dirancang untuk membantu pengguna mencari arti kosakata bahasa Inggris dan bahasa Indonesia secara offline.
 
-### E. Halaman Panduan
+Dengan menggunakan struktur data HashMap, aplikasi dapat menyimpan dan mencari pasangan kosakata dalam dua arah. Fitur tambahan seperti daftar kosakata, riwayat, favorit, dan panduan melengkapi fungsi aplikasi agar lebih mudah digunakan.
 
-Halaman yang berisi petunjuk penggunaan dan informasi fitur-fitur aplikasi LingoSpace.
-
-![Halaman Panduan](Panduan.png)
-
-## 10. Kelebihan Aplikasi
-
-- Memiliki tampilan antarmuka yang sederhana dan mudah digunakan.
-- Menyediakan 37 pilihan bahasa.
-- Memiliki fitur penerjemahan menggunakan layanan API.
-- Menyediakan fitur riwayat dan favorit.
-- Memiliki fitur salin hasil terjemahan.
-- Proses penerjemahan dijalankan di latar belakang agar antarmuka tetap responsif.
-- Data riwayat dan favorit disimpan secara lokal pada perangkat pengguna.
-
-## 11. Kekurangan Aplikasi
-
-- Membutuhkan koneksi internet untuk melakukan penerjemahan.
-- Bergantung pada ketersediaan layanan MyMemory Translation API.
-- Layanan gratis memiliki batas penggunaan.
-- Tidak semua pasangan bahasa dijamin memiliki hasil terjemahan yang tersedia.
-- Kualitas hasil terjemahan dapat berbeda bergantung pada bahasa dan konteks kalimat.
-- Panjang teks masukan dibatasi hingga 450 byte UTF-8.
-
-## 12. Kesimpulan
-
-LingoSpace merupakan aplikasi desktop penerjemah multibahasa berbasis Java Swing yang memanfaatkan MyMemory Translation API. Aplikasi ini menyediakan berbagai fitur, seperti penerjemahan teks, tukar bahasa, hapus teks, salin hasil, riwayat, favorit, dan panduan penggunaan.
-
-Melalui pengembangan aplikasi ini, konsep pemrograman Java, pembuatan antarmuka grafis, penggunaan HTTP request, pengolahan JSON, pemrosesan di latar belakang, serta penyimpanan data menggunakan file dapat diterapkan dalam sebuah aplikasi desktop.
-
-Dengan adanya LingoSpace, diharapkan pengguna dapat melakukan penerjemahan teks dengan lebih mudah dan mengelola hasil terjemahan sesuai kebutuhan.
+Pengembangan aplikasi ini menjadi penerapan konsep pemrograman Java, struktur data, antarmuka grafis, exception handling, serta pengelolaan file secara lokal.
 
 ---
 
-**LingoSpace – Multilingual Translation Made Simple.**
+### 💜 LingoSpace
+**Explore Words, Connect Worlds.**
 
-Dibuat menggunakan Java dan IntelliJ IDEA.
+*Built with Java. Designed for Learning. Made to Connect.*
