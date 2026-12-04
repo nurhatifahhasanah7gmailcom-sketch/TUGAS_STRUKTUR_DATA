@@ -1,18 +1,11 @@
-
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
-import java.net.URI;
-import java.net.URLEncoder;
-import java.net.http.HttpClient;
-import java.net.http.HttpRequest;
-import java.net.http.HttpResponse;
-import java.nio.charset.StandardCharsets;
+import java.awt.datatransfer.StringSelection;
 import java.nio.file.*;
-import java.util.LinkedHashMap;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.Map;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class LingoSpace extends JFrame {
 
@@ -22,21 +15,27 @@ public class LingoSpace extends JFrame {
     private final Color DARK = new Color(55, 43, 78);
     private final Color ACCENT = new Color(145, 105, 190);
 
-    private final CardLayout cardLayout = new CardLayout();
-    private final JPanel pages = new JPanel(cardLayout);
+    // HASHMAP KAMUS
+    private HashMap<String, String> englishToIndonesian =
+            new HashMap<>();
 
-    // DAFTAR BAHASA
-    private final Map<String, String> languages = new LinkedHashMap<>();
+    private HashMap<String, String> indonesianToEnglish =
+            new HashMap<>();
 
+    // CARD LAYOUT
+    private CardLayout cardLayout = new CardLayout();
+    private JPanel pages = new JPanel(cardLayout);
+
+    // KOMPONEN GUI
     private JComboBox<String> sourceBox;
     private JComboBox<String> targetBox;
 
     private JTextArea inputArea;
     private JTextArea outputArea;
 
-    private JLabel status;
+    private JLabel statusLabel;
 
-    // PENYIMPANAN DATA
+    // PENYIMPANAN
     private final Path folder = Paths.get(
             System.getProperty("user.home"), ".lingospace"
     );
@@ -44,82 +43,195 @@ public class LingoSpace extends JFrame {
     private final Path historyFile = folder.resolve("riwayat.txt");
     private final Path favoriteFile = folder.resolve("favorit.txt");
 
-    // KONEKSI INTERNET
-    private final HttpClient client = HttpClient.newHttpClient();
-
     public LingoSpace() {
-        setTitle("LingoSpace - Penerjemah Multibahasa");
+
+        setTitle("LingoSpace - Kamus Mini");
         setSize(1100, 750);
         setMinimumSize(new Dimension(850, 600));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        loadLanguages();
+        loadDictionary();
 
         try {
             Files.createDirectories(folder);
         } catch (Exception e) {
             JOptionPane.showMessageDialog(
-                    this, "Gagal membuat folder penyimpanan."
+                    this, "Folder penyimpanan gagal dibuat."
             );
         }
 
-        buildUI();
+        buildInterface();
+
         setVisible(true);
     }
 
-    // DAFTAR BAHASA YANG DIDUKUNG
-    private void loadLanguages() {
-        languages.put("Indonesia", "id");
-        languages.put("Inggris", "en");
-        languages.put("Jepang", "ja");
-        languages.put("Korea", "ko");
-        languages.put("Mandarin", "zh-CN");
-        languages.put("Arab", "ar");
-        languages.put("Prancis", "fr");
-        languages.put("Jerman", "de");
-        languages.put("Spanyol", "es");
-        languages.put("Rusia", "ru");
-        languages.put("Italia", "it");
-        languages.put("Thailand", "th");
-        languages.put("Vietnam", "vi");
-        languages.put("Portugis", "pt");
-        languages.put("Hindi", "hi");
-        languages.put("Turki", "tr");
-        languages.put("Belanda", "nl");
-        languages.put("Melayu", "ms");
-        languages.put("Filipina", "tl");
-        languages.put("Ukraina", "uk");
-        languages.put("Polandia", "pl");
-        languages.put("Swedia", "sv");
-        languages.put("Denmark", "da");
-        languages.put("Finlandia", "fi");
-        languages.put("Yunani", "el");
-        languages.put("Ibrani", "he");
-        languages.put("Ceko", "cs");
-        languages.put("Hungaria", "hu");
-        languages.put("Norwegia", "no");
-        languages.put("Rumania", "ro");
-        languages.put("Bulgaria", "bg");
-        languages.put("Bengali", "bn");
-        languages.put("Urdu", "ur");
-        languages.put("Persia", "fa");
-        languages.put("Tamil", "ta");
-        languages.put("Swahili", "sw");
-        languages.put("Afrikaans", "af");
+    // =====================================
+    // 1. DATA KAMUS MENGGUNAKAN HASHMAP
+    // =====================================
+
+    private void loadDictionary() {
+
+        englishToIndonesian.put("hello", "halo");
+        englishToIndonesian.put("goodbye", "selamat tinggal");
+        englishToIndonesian.put("good morning", "selamat pagi");
+        englishToIndonesian.put("good afternoon", "selamat siang");
+        englishToIndonesian.put("good evening", "selamat sore");
+        englishToIndonesian.put("good night", "selamat malam");
+        englishToIndonesian.put("thank you", "terima kasih");
+        englishToIndonesian.put("sorry", "maaf");
+        englishToIndonesian.put("please", "tolong");
+        englishToIndonesian.put("welcome", "selamat datang");
+
+        englishToIndonesian.put("beautiful", "cantik");
+        englishToIndonesian.put("handsome", "tampan");
+        englishToIndonesian.put("happy", "bahagia");
+        englishToIndonesian.put("sad", "sedih");
+        englishToIndonesian.put("angry", "marah");
+        englishToIndonesian.put("afraid", "takut");
+        englishToIndonesian.put("brave", "berani");
+        englishToIndonesian.put("smart", "pintar");
+        englishToIndonesian.put("lazy", "malas");
+        englishToIndonesian.put("kind", "baik hati");
+
+        englishToIndonesian.put("book", "buku");
+        englishToIndonesian.put("pen", "pulpen");
+        englishToIndonesian.put("pencil", "pensil");
+        englishToIndonesian.put("table", "meja");
+        englishToIndonesian.put("chair", "kursi");
+        englishToIndonesian.put("door", "pintu");
+        englishToIndonesian.put("window", "jendela");
+        englishToIndonesian.put("bag", "tas");
+        englishToIndonesian.put("school", "sekolah");
+        englishToIndonesian.put("university", "universitas");
+
+        englishToIndonesian.put("house", "rumah");
+        englishToIndonesian.put("room", "kamar");
+        englishToIndonesian.put("kitchen", "dapur");
+        englishToIndonesian.put("bathroom", "kamar mandi");
+        englishToIndonesian.put("bed", "tempat tidur");
+        englishToIndonesian.put("roof", "atap");
+        englishToIndonesian.put("wall", "dinding");
+        englishToIndonesian.put("floor", "lantai");
+        englishToIndonesian.put("garden", "taman");
+        englishToIndonesian.put("key", "kunci");
+
+        englishToIndonesian.put("water", "air");
+        englishToIndonesian.put("food", "makanan");
+        englishToIndonesian.put("rice", "nasi");
+        englishToIndonesian.put("bread", "roti");
+        englishToIndonesian.put("milk", "susu");
+        englishToIndonesian.put("coffee", "kopi");
+        englishToIndonesian.put("tea", "teh");
+        englishToIndonesian.put("sugar", "gula");
+        englishToIndonesian.put("salt", "garam");
+        englishToIndonesian.put("fruit", "buah");
+
+        englishToIndonesian.put("apple", "apel");
+        englishToIndonesian.put("banana", "pisang");
+        englishToIndonesian.put("orange", "jeruk");
+        englishToIndonesian.put("mango", "mangga");
+        englishToIndonesian.put("chicken", "ayam");
+        englishToIndonesian.put("fish", "ikan");
+        englishToIndonesian.put("meat", "daging");
+        englishToIndonesian.put("egg", "telur");
+        englishToIndonesian.put("vegetable", "sayuran");
+        englishToIndonesian.put("breakfast", "sarapan");
+
+        englishToIndonesian.put("mother", "ibu");
+        englishToIndonesian.put("father", "ayah");
+        englishToIndonesian.put("sister", "saudara perempuan");
+        englishToIndonesian.put("brother", "saudara laki-laki");
+        englishToIndonesian.put("family", "keluarga");
+        englishToIndonesian.put("friend", "teman");
+        englishToIndonesian.put("teacher", "guru");
+        englishToIndonesian.put("student", "mahasiswa");
+        englishToIndonesian.put("doctor", "dokter");
+        englishToIndonesian.put("neighbor", "tetangga");
+
+        englishToIndonesian.put("love", "cinta");
+        englishToIndonesian.put("life", "kehidupan");
+        englishToIndonesian.put("dream", "mimpi");
+        englishToIndonesian.put("hope", "harapan");
+        englishToIndonesian.put("success", "kesuksesan");
+        englishToIndonesian.put("knowledge", "pengetahuan");
+        englishToIndonesian.put("experience", "pengalaman");
+        englishToIndonesian.put("time", "waktu");
+        englishToIndonesian.put("money", "uang");
+        englishToIndonesian.put("work", "pekerjaan");
+
+        englishToIndonesian.put("run", "berlari");
+        englishToIndonesian.put("walk", "berjalan");
+        englishToIndonesian.put("eat", "makan");
+        englishToIndonesian.put("drink", "minum");
+        englishToIndonesian.put("sleep", "tidur");
+        englishToIndonesian.put("read", "membaca");
+        englishToIndonesian.put("write", "menulis");
+        englishToIndonesian.put("speak", "berbicara");
+        englishToIndonesian.put("listen", "mendengarkan");
+        englishToIndonesian.put("study", "belajar");
+
+        englishToIndonesian.put("play", "bermain");
+        englishToIndonesian.put("sing", "bernyanyi");
+        englishToIndonesian.put("dance", "menari");
+        englishToIndonesian.put("cook", "memasak");
+        englishToIndonesian.put("clean", "membersihkan");
+        englishToIndonesian.put("buy", "membeli");
+        englishToIndonesian.put("sell", "menjual");
+        englishToIndonesian.put("open", "membuka");
+        englishToIndonesian.put("close", "menutup");
+        englishToIndonesian.put("help", "membantu");
+
+        englishToIndonesian.put("big", "besar");
+        englishToIndonesian.put("small", "kecil");
+        englishToIndonesian.put("long", "panjang");
+        englishToIndonesian.put("short", "pendek");
+        englishToIndonesian.put("hot", "panas");
+        englishToIndonesian.put("cold", "dingin");
+        englishToIndonesian.put("fast", "cepat");
+        englishToIndonesian.put("slow", "lambat");
+        englishToIndonesian.put("new", "baru");
+        englishToIndonesian.put("old", "tua");
+
+        englishToIndonesian.put("morning", "pagi");
+        englishToIndonesian.put("afternoon", "siang");
+        englishToIndonesian.put("evening", "sore");
+        englishToIndonesian.put("today", "hari ini");
+        englishToIndonesian.put("tomorrow", "besok");
+        englishToIndonesian.put("yesterday", "kemarin");
+        englishToIndonesian.put("week", "minggu");
+        englishToIndonesian.put("month", "bulan");
+        englishToIndonesian.put("year", "tahun");
+        englishToIndonesian.put("day", "hari");
+
+        // MEMBUAT HASHMAP INDONESIA KE INGGRIS
+        for (Map.Entry<String, String> entry :
+                englishToIndonesian.entrySet()) {
+
+            indonesianToEnglish.put(
+                    entry.getValue(),
+                    entry.getKey()
+            );
+        }
     }
 
-    // MEMBUAT TAMPILAN UTAMA
-    private void buildUI() {
+    // =====================================
+    // 2. TAMPILAN UTAMA APLIKASI
+    // =====================================
+
+    private void buildInterface() {
+
         setLayout(new BorderLayout());
 
         JPanel sidebar = new JPanel();
+
         sidebar.setBackground(PURPLE);
         sidebar.setPreferredSize(new Dimension(180, 0));
         sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
         sidebar.setBorder(new EmptyBorder(25, 15, 20, 15));
 
         JLabel logo = new JLabel("LingoSpace");
+
         logo.setFont(new Font("SansSerif", Font.BOLD, 23));
         logo.setForeground(DARK);
         logo.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -129,6 +241,7 @@ public class LingoSpace extends JFrame {
 
         addMenu(sidebar, "Beranda", "BERANDA");
         addMenu(sidebar, "Terjemahkan", "TERJEMAHKAN");
+        addMenu(sidebar, "Daftar Kosakata", "DAFTAR");
         addMenu(sidebar, "Riwayat", "RIWAYAT");
         addMenu(sidebar, "Favorit", "FAVORIT");
         addMenu(sidebar, "Panduan", "PANDUAN");
@@ -139,6 +252,7 @@ public class LingoSpace extends JFrame {
 
         pages.add(homePage(), "BERANDA");
         pages.add(translatePage(), "TERJEMAHKAN");
+        pages.add(wordListPage(), "DAFTAR");
         pages.add(filePage("Riwayat Terjemahan", historyFile), "RIWAYAT");
         pages.add(filePage("Favorit", favoriteFile), "FAVORIT");
         pages.add(guidePage(), "PANDUAN");
@@ -148,8 +262,16 @@ public class LingoSpace extends JFrame {
         cardLayout.show(pages, "BERANDA");
     }
 
-    // MENU SAMPING
-    private void addMenu(JPanel panel, String name, String page) {
+    // =====================================
+    // 3. MENU SAMPING
+    // =====================================
+
+    private void addMenu(
+            JPanel panel,
+            String name,
+            String page
+    ) {
+
         JButton button = new JButton(name);
 
         button.setMaximumSize(new Dimension(160, 45));
@@ -160,14 +282,6 @@ public class LingoSpace extends JFrame {
         button.setFont(new Font("SansSerif", Font.BOLD, 14));
 
         button.addActionListener(e -> {
-            if (page.equals("RIWAYAT")) {
-                refreshFile(historyFile);
-            }
-
-            if (page.equals("FAVORIT")) {
-                refreshFile(favoriteFile);
-            }
-
             cardLayout.show(pages, page);
         });
 
@@ -175,22 +289,29 @@ public class LingoSpace extends JFrame {
         panel.add(Box.createVerticalStrut(12));
     }
 
-    // MEMBUAT HEADER HALAMAN
+    // =====================================
+    // 4. HEADER HALAMAN
+    // =====================================
+
     private JPanel makePage(String title, String subtitle) {
+
         JPanel page = new JPanel(new BorderLayout(15, 15));
 
         page.setBackground(BG);
         page.setBorder(new EmptyBorder(35, 35, 30, 35));
 
         JPanel heading = new JPanel();
+
         heading.setBackground(BG);
         heading.setLayout(new BoxLayout(heading, BoxLayout.Y_AXIS));
 
         JLabel titleLabel = new JLabel(title);
+
         titleLabel.setFont(new Font("SansSerif", Font.BOLD, 30));
         titleLabel.setForeground(DARK);
 
         JLabel subLabel = new JLabel(subtitle);
+
         subLabel.setFont(new Font("SansSerif", Font.PLAIN, 16));
         subLabel.setForeground(Color.GRAY);
 
@@ -203,34 +324,40 @@ public class LingoSpace extends JFrame {
         return page;
     }
 
-    // HALAMAN BERANDA
+    // =====================================
+    // 5. HALAMAN BERANDA
+    // =====================================
+
     private JPanel homePage() {
+
         JPanel page = makePage(
                 "Selamat Datang di LingoSpace",
-                "Aplikasi penerjemah multibahasa."
+                "Kamus Mini Inggris - Indonesia."
         );
 
         JPanel center = new JPanel();
+
         center.setBackground(BG);
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
 
         JLabel welcome = new JLabel(
-                "Terjemahkan Bahasa dengan Mudah!"
+                "Temukan Arti Kata dengan Mudah!"
         );
 
         welcome.setFont(new Font("SansSerif", Font.BOLD, 23));
         welcome.setForeground(ACCENT);
         welcome.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel description = new JLabel(
-                "<html><center>Pilih bahasa asal dan tujuan.<br>" +
-                        "Terjemahkan teks dan simpan hasilnya.</center></html>"
+        JLabel info = new JLabel(
+                "Tersedia " + englishToIndonesian.size()
+                        + " kosakata Inggris dan Indonesia."
         );
 
-        description.setFont(new Font("SansSerif", Font.PLAIN, 16));
-        description.setAlignmentX(Component.CENTER_ALIGNMENT);
+        info.setFont(new Font("SansSerif", Font.PLAIN, 16));
+        info.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JButton start = new JButton("Mulai Terjemahkan");
+        JButton start = new JButton("Mulai Mencari Kata");
+
         start.setAlignmentX(Component.CENTER_ALIGNMENT);
 
         start.addActionListener(e ->
@@ -240,7 +367,7 @@ public class LingoSpace extends JFrame {
         center.add(Box.createVerticalGlue());
         center.add(welcome);
         center.add(Box.createVerticalStrut(20));
-        center.add(description);
+        center.add(info);
         center.add(Box.createVerticalStrut(25));
         center.add(start);
         center.add(Box.createVerticalGlue());
@@ -250,14 +377,19 @@ public class LingoSpace extends JFrame {
         return page;
     }
 
-    // HALAMAN PENERJEMAH
+    // =====================================
+    // 6. HALAMAN TERJEMAHKAN
+    // =====================================
+
     private JPanel translatePage() {
+
         JPanel page = makePage(
-                "Penerjemah Multibahasa",
-                "Pilih bahasa asal dan bahasa tujuan."
+                "Penerjemah Inggris - Indonesia",
+                "Cari arti kata menggunakan kamus."
         );
 
         JPanel center = new JPanel();
+
         center.setBackground(Color.WHITE);
         center.setBorder(new EmptyBorder(20, 20, 20, 20));
         center.setLayout(new BoxLayout(center, BoxLayout.Y_AXIS));
@@ -269,19 +401,20 @@ public class LingoSpace extends JFrame {
         choices.setBackground(Color.WHITE);
 
         sourceBox = new JComboBox<>(
-                languages.keySet().toArray(new String[0])
+                new String[]{"Inggris", "Indonesia"}
         );
 
         targetBox = new JComboBox<>(
-                languages.keySet().toArray(new String[0])
+                new String[]{"Indonesia", "Inggris"}
         );
 
-        sourceBox.setSelectedItem("Indonesia");
-        targetBox.setSelectedItem("Inggris");
+        sourceBox.setSelectedItem("Inggris");
+        targetBox.setSelectedItem("Indonesia");
 
         JButton swap = new JButton("⇄ Tukar");
 
         swap.addActionListener(e -> {
+
             Object source = sourceBox.getSelectedItem();
             Object target = targetBox.getSelectedItem();
 
@@ -294,46 +427,54 @@ public class LingoSpace extends JFrame {
         choices.add(labeled("Bahasa tujuan", targetBox));
 
         inputArea = new JTextArea(6, 30);
+
         inputArea.setLineWrap(true);
         inputArea.setWrapStyleWord(true);
         inputArea.setFont(new Font("SansSerif", Font.PLAIN, 16));
 
         outputArea = new JTextArea(6, 30);
+
         outputArea.setLineWrap(true);
         outputArea.setWrapStyleWord(true);
         outputArea.setEditable(false);
         outputArea.setFont(new Font("SansSerif", Font.PLAIN, 16));
 
         JButton translate = new JButton("Terjemahkan");
+
         translate.setBackground(ACCENT);
         translate.setForeground(Color.WHITE);
-
         translate.addActionListener(e -> translateText());
 
         JButton clear = new JButton("Hapus");
 
         clear.addActionListener(e -> {
+
             inputArea.setText("");
             outputArea.setText("");
-            status.setText("Teks sudah dihapus.");
+
+            statusLabel.setText("Teks sudah dihapus.");
         });
 
         JButton favorite = new JButton("♡ Simpan Favorit");
+
         favorite.addActionListener(e -> saveFavorite());
 
         JButton copy = new JButton("Salin Hasil");
 
         copy.addActionListener(e -> {
+
             if (!outputArea.getText().isEmpty()) {
+
                 Toolkit.getDefaultToolkit()
                         .getSystemClipboard()
                         .setContents(
-                                new java.awt.datatransfer.StringSelection(
+                                new StringSelection(
                                         outputArea.getText()
-                                ), null
+                                ),
+                                null
                         );
 
-                status.setText("Hasil berhasil disalin.");
+                statusLabel.setText("Hasil berhasil disalin.");
             }
         });
 
@@ -348,11 +489,11 @@ public class LingoSpace extends JFrame {
         buttons.add(favorite);
         buttons.add(copy);
 
-        status = new JLabel(
-                "Siap menerjemahkan. Membutuhkan internet."
+        statusLabel = new JLabel(
+                "Siap mencari kata."
         );
 
-        status.setForeground(ACCENT);
+        statusLabel.setForeground(ACCENT);
 
         center.add(choices);
         center.add(Box.createVerticalStrut(20));
@@ -370,7 +511,7 @@ public class LingoSpace extends JFrame {
         center.add(new JScrollPane(outputArea));
 
         center.add(Box.createVerticalStrut(12));
-        center.add(status);
+        center.add(statusLabel);
 
         page.add(center, BorderLayout.CENTER);
 
@@ -379,6 +520,7 @@ public class LingoSpace extends JFrame {
 
     // LABEL BAHASA
     private JPanel labeled(String title, JComponent component) {
+
         JPanel panel = new JPanel(new BorderLayout(5, 8));
 
         panel.setBackground(Color.WHITE);
@@ -389,14 +531,23 @@ public class LingoSpace extends JFrame {
         return panel;
     }
 
-    // PROSES PENERJEMAHAN
-    private void translateText() {
-        String text = inputArea.getText().trim();
+    // =====================================
+    // 7. PROSES PENCARIAN HASHMAP
+    // =====================================
 
-        if (text.isEmpty()) {
+    private void translateText() {
+
+        String word = inputArea.getText()
+                .trim()
+                .toLowerCase();
+
+        if (word.isEmpty()) {
+
             JOptionPane.showMessageDialog(
-                    this, "Masukkan teks terlebih dahulu."
+                    this,
+                    "Masukkan kata terlebih dahulu!"
             );
+
             return;
         }
 
@@ -404,218 +555,88 @@ public class LingoSpace extends JFrame {
         String target = (String) targetBox.getSelectedItem();
 
         if (source.equals(target)) {
-            JOptionPane.showMessageDialog(
-                    this, "Pilih dua bahasa yang berbeda."
-            );
-            return;
-        }
 
-        if (text.getBytes(StandardCharsets.UTF_8).length > 450) {
             JOptionPane.showMessageDialog(
                     this,
-                    "Teks terlalu panjang untuk satu permintaan gratis. " +
-                            "Silakan masukkan teks yang lebih pendek."
+                    "Bahasa asal dan tujuan tidak boleh sama."
             );
+
             return;
         }
 
-        String sourceCode = languages.get(source);
-        String targetCode = languages.get(target);
-
-        status.setText("Sedang menerjemahkan...");
-        outputArea.setText("");
-
-        new SwingWorker<String, Void>() {
-
-            @Override
-            protected String doInBackground() throws Exception {
-                String url =
-                        "https://api.mymemory.translated.net/get?q="
-                                + URLEncoder.encode(
-                                text, StandardCharsets.UTF_8
-                        )
-                                + "&langpair="
-                                + URLEncoder.encode(
-                                sourceCode + "|" + targetCode,
-                                StandardCharsets.UTF_8
-                        );
-
-                HttpRequest request = HttpRequest.newBuilder()
-                        .uri(URI.create(url))
-                        .header("Accept", "application/json")
-                        .GET()
-                        .build();
-
-                HttpResponse<String> response = client.send(
-                        request,
-                        HttpResponse.BodyHandlers.ofString(
-                                StandardCharsets.UTF_8
-                        )
-                );
-
-                if (response.statusCode() != 200) {
-                    throw new Exception(
-                            "Server penerjemah tidak merespons."
-                    );
-                }
-
-                String json = response.body();
-
-                Matcher responseStatus = Pattern.compile(
-                        "\"responseStatus\"\\s*:\\s*(\\d+)"
-                ).matcher(json);
-
-                if (responseStatus.find()
-                        && !responseStatus.group(1).equals("200")) {
-                    throw new Exception(
-                            "Layanan penerjemah menolak permintaan. " +
-                                    "Coba lagi nanti."
-                    );
-                }
-
-                Matcher matcher = Pattern.compile(
-                        "\"translatedText\"\\s*:\\s*\"((?:\\\\.|[^\"\\\\])*)\""
-                ).matcher(json);
-
-                if (!matcher.find()) {
-                    throw new Exception(
-                            "Hasil terjemahan tidak ditemukan."
-                    );
-                }
-
-                return decodeJsonString(matcher.group(1));
-            }
-
-            @Override
-            protected void done() {
-                try {
-                    String result = get();
-
-                    outputArea.setText(result);
-                    status.setText("Terjemahan berhasil.");
-
-                    saveText(
-                            historyFile,
-                            "Bahasa: " + source + " ke " + target
-                                    + "\nTeks: " + text
-                                    + "\nHasil: " + result
-                                    + "\n--------------------\n"
-                    );
-
-                } catch (Exception ex) {
-                    status.setText("Terjemahan gagal.");
-
-                    JOptionPane.showMessageDialog(
-                            LingoSpace.this,
-                            "Gagal menerjemahkan.\n"
-                                    + ex.getMessage(),
-                            "Informasi",
-                            JOptionPane.INFORMATION_MESSAGE
-                    );
-                }
-            }
-
-        }.execute();
-    }
-
-    // MEMBACA KARAKTER UNICODE DARI JSON
-    private String decodeJsonString(String value) {
-        StringBuilder result = new StringBuilder();
-
-        int i = 0;
-
-        while (i < value.length()) {
-            char c = value.charAt(i);
-
-            if (c == '\\' && i + 1 < value.length()) {
-                char next = value.charAt(i + 1);
-
-                if (next == 'u' && i + 5 < value.length()) {
-                    try {
-                        String hex = value.substring(i + 2, i + 6);
-
-                        int unicode = Integer.parseInt(hex, 16);
-
-                        result.append((char) unicode);
-
-                        i += 6;
-                        continue;
-
-                    } catch (NumberFormatException ignored) {
-                    }
-                }
-
-                switch (next) {
-                    case 'n':
-                        result.append('\n');
-                        i += 2;
-                        continue;
-
-                    case 'r':
-                        result.append('\r');
-                        i += 2;
-                        continue;
-
-                    case 't':
-                        result.append('\t');
-                        i += 2;
-                        continue;
-
-                    case 'b':
-                        result.append('\b');
-                        i += 2;
-                        continue;
-
-                    case 'f':
-                        result.append('\f');
-                        i += 2;
-                        continue;
-
-                    case '"':
-                    case '\\':
-                    case '/':
-                        result.append(next);
-                        i += 2;
-                        continue;
-
-                    default:
-                        break;
-                }
-            }
-
-            result.append(c);
-            i++;
-        }
-
-        return result.toString();
-    }
-
-    // MENYIMPAN DATA KE FILE
-    private void saveText(Path file, String text) {
         try {
-            Files.writeString(
-                    file,
-                    text,
-                    StandardCharsets.UTF_8,
-                    StandardOpenOption.CREATE,
-                    StandardOpenOption.APPEND
+
+            String result;
+
+            if (source.equals("Inggris")) {
+
+                result = englishToIndonesian.get(word);
+
+            } else {
+
+                result = indonesianToEnglish.get(word);
+            }
+
+            // EXCEPTION JIKA KATA TIDAK DITEMUKAN
+            if (result == null) {
+
+                throw new Exception(
+                        "Kata tidak ada di kamus!"
+                );
+            }
+
+            outputArea.setText(
+                    "Kata ditemukan!\n\n"
+                            + word
+                            + " = "
+                            + result
+            );
+
+            statusLabel.setText("Pencarian berhasil.");
+
+            saveHistory(
+                    source + " ke " + target
+                            + "\nKata: " + word
+                            + "\nArti: " + result
+                            + "\n-------------------------\n"
             );
 
         } catch (Exception e) {
+
+            outputArea.setText("");
+
             JOptionPane.showMessageDialog(
-                    this, "Gagal menyimpan data."
+                    this,
+                    e.getMessage(),
+                    "Kata Tidak Ditemukan",
+                    JOptionPane.WARNING_MESSAGE
             );
+
+            statusLabel.setText("Kata tidak ditemukan.");
         }
     }
 
-    // MENYIMPAN FAVORIT
+    // =====================================
+    // 8. MENYIMPAN RIWAYAT
+    // =====================================
+
+    private void saveHistory(String data) {
+
+        saveFile(historyFile, data);
+    }
+
+    // =====================================
+    // 9. MENYIMPAN FAVORIT
+    // =====================================
+
     private void saveFavorite() {
+
         if (inputArea.getText().trim().isEmpty()
                 || outputArea.getText().trim().isEmpty()) {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "Terjemahkan teks terlebih dahulu."
+                    "Cari kata terlebih dahulu."
             );
 
             return;
@@ -624,11 +645,11 @@ public class LingoSpace extends JFrame {
         String data =
                 "Bahasa: " + sourceBox.getSelectedItem()
                         + " ke " + targetBox.getSelectedItem()
-                        + "\nTeks: " + inputArea.getText()
+                        + "\nKata: " + inputArea.getText()
                         + "\nHasil: " + outputArea.getText()
-                        + "\n--------------------\n";
+                        + "\n-------------------------\n";
 
-        saveText(favoriteFile, data);
+        saveFile(favoriteFile, data);
 
         JOptionPane.showMessageDialog(
                 this,
@@ -636,11 +657,37 @@ public class LingoSpace extends JFrame {
         );
     }
 
-    // HALAMAN RIWAYAT DAN FAVORIT
+    // PENYIMPANAN FILE
+    private void saveFile(Path file, String data) {
+
+        try {
+
+            Files.writeString(
+                    file,
+                    data,
+                    StandardCharsets.UTF_8,
+                    StandardOpenOption.CREATE,
+                    StandardOpenOption.APPEND
+            );
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Gagal menyimpan data."
+            );
+        }
+    }
+
+    // =====================================
+    // 10. HALAMAN RIWAYAT DAN FAVORIT
+    // =====================================
+
     private JPanel filePage(String title, Path file) {
+
         JPanel page = makePage(
                 title,
-                "Data tersimpan di aplikasi."
+                "Data yang tersimpan di aplikasi."
         );
 
         JTextArea area = new JTextArea();
@@ -668,31 +715,75 @@ public class LingoSpace extends JFrame {
         return page;
     }
 
-    // MEMBACA RIWAYAT DAN FAVORIT
     private void readFile(Path file, JTextArea area) {
+
         try {
+
             if (Files.exists(file)) {
+
                 area.setText(
                         Files.readString(
-                                file, StandardCharsets.UTF_8
+                                file,
+                                StandardCharsets.UTF_8
                         )
                 );
+
             } else {
+
                 area.setText("Belum ada data.");
             }
 
         } catch (Exception e) {
+
             area.setText("Gagal membaca data.");
         }
     }
 
-    // MEMPERBARUI HALAMAN DATA
-    private void refreshFile(Path file) {
-        // Data dibaca ulang ketika halaman dibuka.
+    // =====================================
+    // 11. DAFTAR KOSAKATA
+    // =====================================
+
+    private JPanel wordListPage() {
+
+        JPanel page = makePage(
+                "Daftar Kosakata",
+                "Kumpulan kosakata Inggris dan Indonesia."
+        );
+
+        JTextArea area = new JTextArea();
+
+        area.setEditable(false);
+        area.setFont(new Font("Monospaced", Font.PLAIN, 15));
+
+        area.setText("DAFTAR KOSAKATA\n\n");
+
+        int number = 1;
+
+        for (Map.Entry<String, String> entry :
+                englishToIndonesian.entrySet()) {
+
+            area.append(
+                    number + ". "
+                            + entry.getKey()
+                            + " = "
+                            + entry.getValue()
+                            + "\n"
+            );
+
+            number++;
+        }
+
+        page.add(new JScrollPane(area), BorderLayout.CENTER);
+
+        return page;
     }
 
-    // HALAMAN PANDUAN
+    // =====================================
+    // 12. PANDUAN PENGGUNAAN
+    // =====================================
+
     private JPanel guidePage() {
+
         JPanel page = makePage(
                 "Panduan Penggunaan",
                 "Petunjuk menggunakan LingoSpace."
@@ -707,35 +798,42 @@ public class LingoSpace extends JFrame {
 
         guide.setText(
                 "PANDUAN LINGOSPACE\n\n"
+
                         + "1. Buka menu Terjemahkan.\n"
                         + "2. Pilih bahasa asal.\n"
                         + "3. Pilih bahasa tujuan.\n"
-                        + "4. Masukkan teks yang ingin diterjemahkan.\n"
+                        + "4. Masukkan kata yang ingin dicari.\n"
                         + "5. Tekan tombol Terjemahkan.\n"
-                        + "6. Hasil terjemahan muncul pada kotak hasil.\n\n"
+                        + "6. Hasil akan muncul pada kotak hasil.\n\n"
 
-                        + "FITUR APLIKASI\n\n"
-                        + "Beranda: informasi aplikasi.\n"
-                        + "Terjemahkan: menerjemahkan teks.\n"
-                        + "Riwayat: menyimpan hasil terjemahan.\n"
-                        + "Favorit: menyimpan terjemahan pilihan.\n"
-                        + "Panduan: petunjuk penggunaan aplikasi.\n\n"
+                        + "PENJELASAN FITUR\n\n"
 
-                        + "FITUR TAMBAHAN\n\n"
-                        + "Tukar bahasa: menukar bahasa asal dan tujuan.\n"
-                        + "Salin hasil: menyalin hasil terjemahan.\n"
-                        + "Hapus: menghapus teks.\n\n"
+                        + "Beranda: menampilkan informasi aplikasi.\n"
+                        + "Terjemahkan: mencari arti kata.\n"
+                        + "Daftar Kosakata: menampilkan seluruh data kamus.\n"
+                        + "Riwayat: menampilkan kata yang pernah dicari.\n"
+                        + "Favorit: menyimpan kata pilihan pengguna.\n"
+                        + "Panduan: menjelaskan penggunaan aplikasi.\n\n"
 
                         + "TEKNOLOGI\n\n"
-                        + "Java Swing dan MyMemory Translation API.\n"
-                        + "Tidak memerlukan Google Cloud.\n"
-                        + "Tidak memerlukan API Key.\n"
-                        + "Membutuhkan koneksi internet.\n\n"
+
+                        + "Java: bahasa pemrograman.\n"
+                        + "Java Swing: membuat tampilan GUI.\n"
+                        + "HashMap: menyimpan pasangan kata dan arti.\n"
+                        + "Exception Handling: menangani kata yang tidak ditemukan.\n\n"
+
+                        + "CARA KERJA HASHMAP\n\n"
+
+                        + "Program menggunakan method put() untuk menyimpan data.\n"
+                        + "Program menggunakan get() untuk mencari arti kata.\n"
+                        + "Jika get() menghasilkan null, program menampilkan peringatan.\n\n"
 
                         + "CATATAN\n\n"
-                        + "Bahasa mengikuti dukungan layanan MyMemory.\n"
-                        + "Layanan gratis memiliki batas penggunaan.\n"
-                        + "Hasil terjemahan dapat berbeda kualitasnya."
+
+                        + "Aplikasi dapat digunakan secara offline.\n"
+                        + "Tidak membutuhkan API Key.\n"
+                        + "Tidak memiliki limit pencarian harian.\n"
+                        + "Kosakata mengikuti data yang tersedia."
         );
 
         page.add(new JScrollPane(guide), BorderLayout.CENTER);
@@ -743,8 +841,16 @@ public class LingoSpace extends JFrame {
         return page;
     }
 
-    // PROGRAM UTAMA
+    // =====================================
+    // 13. PROGRAM UTAMA
+    // =====================================
+
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(LingoSpace::new);
+
+        SwingUtilities.invokeLater(() -> {
+
+            new LingoSpace();
+
+        });
     }
 }
