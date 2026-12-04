@@ -237,13 +237,13 @@ Berikut merupakan dokumentasi tampilan aplikasi LingoSpace pada setiap halaman.
 
 Halaman utama yang menampilkan informasi singkat mengenai aplikasi dan akses menuju fitur penerjemahan.
 
-![Halaman Beranda](C:\Users\INTAN\OneDrive\Pictures\Screenshots 1\Screenshot 2026-12-04 142006.png)
+![Halaman Beranda](Beranda.png)
 
 ### B. Halaman Terjemahkan
 
 Halaman utama penerjemahan yang menampilkan pilihan bahasa asal, bahasa tujuan, kolom teks masukan, dan hasil terjemahan.
 
-![Halaman Terjemahkan](C:\Users\INTAN\OneDrive\Pictures\Screenshots 1\Screenshot 2026-12-04 142354.png)
+![Halaman Terjemahkan](Terjemahkan.png)
 
 ### C. Halaman Riwayat
 
@@ -261,7 +261,7 @@ Halaman yang menampilkan hasil terjemahan yang telah disimpan oleh pengguna seba
 
 Halaman yang berisi petunjuk penggunaan dan informasi fitur-fitur aplikasi LingoSpace.
 
-![Halaman Panduan](C:\Users\INTAN\OneDrive\Pictures\Screenshots 1\Screenshot 2026-12-04 142948.png)
+![Halaman Panduan](Panduan.png)
 
 ## 10. Kelebihan Aplikasi
 
